@@ -1,1 +1,1 @@
-Welcome to the notely-rails wiki!
+Welcome to the elevennote wiki!
