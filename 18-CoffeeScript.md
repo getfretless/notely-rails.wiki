@@ -92,3 +92,5 @@ $(function() {
 ```
 
 With relatively simple JavaScript like we started with, we don't really get to show off CoffeeScript's biggest benefits. If you would like to use the CoffeeScript version in your project, rename _notes.js_ to _notes.js.coffee_ and use the CoffeeScript code in place of the original JavaScript.
+
+### [[Next: Scoping Notes to Users|19 Scoping Notes to Users]]

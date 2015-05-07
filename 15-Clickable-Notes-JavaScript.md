@@ -55,3 +55,5 @@ $(function() {
 ```
 
 Are your sidebar links clickable now? Commit!
+
+### [[Next: Rich Text Editing with Bootsy|16 Rich Text Editing With Bootsy]]

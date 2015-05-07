@@ -89,3 +89,5 @@ Can you create and update notes if you browse directly to the `new` and `edit` p
 $ git add .
 $ git commit -m "Create and update notes."
 ```
+
+### [[Next: Refactoring Notes Controller|12 Refactoring Notes Controller]]

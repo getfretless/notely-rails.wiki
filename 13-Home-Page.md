@@ -25,3 +25,5 @@ We no longer need the `welcome#index` view template.
 $ git rm app/views/welcome/index.html.erb
 $ git commit -m "Remove welcome/index view."
 ```
+
+### [[Next: List Notes|14 List Notes]]

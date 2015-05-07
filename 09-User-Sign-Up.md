@@ -153,3 +153,5 @@ Visit _/sign_up_ and try registering a new user. If it works, commit!
 $ git add .
 $ git commit -m "Implement user sign up."
 ```
+
+### [[Next: User Sessions|10 User Sessions]]

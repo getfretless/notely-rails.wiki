@@ -89,3 +89,5 @@ We'll call the helper from our partial, passing in the form object (_i.e._ the n
 ```
 
 Does everything look good? Commit!
+
+### [[Next: Sizing Elements With JavaScript|17 Sizing Elements With JavaScript]]

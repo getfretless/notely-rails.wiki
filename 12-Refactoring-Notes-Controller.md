@@ -203,3 +203,5 @@ Don't forget to commit your changes.
 $ git add .
 $ git commit-m "Refactor NotesController."
 ```
+
+### [[Next: Home Page|13 Home Page]]

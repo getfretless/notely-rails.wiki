@@ -219,3 +219,5 @@ Everything look good? Commit!
 $ git add .
 $ git commit -m "Implement authentication."
 ```
+
+### [[Next: Creating Notes|11 Creating Notes]]

@@ -47,3 +47,5 @@ For the moment, this list isn't clickable. We'll fix that shortly. Meanwhile, le
 $ git add .
 $ git commit -m "WIP List all notes in the sidebar."
 ```
+
+### [[Next: Clickable Notes via JavaScript|15 Clickable Notes JavaScript]]
