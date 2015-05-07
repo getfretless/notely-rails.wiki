@@ -52,12 +52,14 @@ If you need the stylesheets loaded in a particular order, then you'll want to re
 In order to actually use Bootstrap's styles, we'll need to include its stylesheets in app/assets/stylesheets/application.css.
 
 Add a new stylesheet file named:
-*app/assets/stylesheets/structure.css.scss*
+*app/assets/stylesheets/structure.scss*
 
 ```ruby
 @import 'bootstrap-sprockets';
 @import 'bootstrap';
 ```
+
+Let's also rename `application.css` to `application.scss`.
 
 ## Remove Turbolinks
 
@@ -79,3 +81,5 @@ Let's review our changes and make another commit.
 git add .
 git commit -m "Add bootstrap-sass and remove turbolinks"
 ```
+
+### [[Next: Setup|04 Font Awesome]]

@@ -41,3 +41,5 @@ Migrate the database to create the new table.
 ```shell
 bin/rake db:migrate
 ```
+
+### [[Next: Trying has_secure_password|06 Trying-has_secure_password]]

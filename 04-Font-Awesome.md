@@ -20,3 +20,5 @@ Commit.
 $ git add .
 $ git commit -m "Add Font Awesome and Google font CSS."
 ```
+
+### [[Next: User Model|05 User Model]]

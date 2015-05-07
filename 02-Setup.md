@@ -54,3 +54,5 @@ Commit.
 git add .
 git commit -m "Specify Ruby version for this app"
 ```
+
+### [[Next: Gemfile and Bootstrap|03 Gemfile and Bootstrap]]

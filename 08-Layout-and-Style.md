@@ -214,3 +214,5 @@ _app/views/welcome/index.html.erb_
 ```ruby
 Welcome to Elevennote.
 ```
+
+### [[Next: User Sign Up|09 User Sign Up]]

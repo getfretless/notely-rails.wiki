@@ -44,3 +44,5 @@ Commit.
 $ git add .
 $ git commit -m "Add Note model"
 ```
+
+### [[Next: Layout and Style|08 Layout and Style]]

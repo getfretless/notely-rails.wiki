@@ -62,3 +62,5 @@ Let's commit this:
 ```shell
 git commit -m "Add User model and use has_secure_password"
 ```
+
+### [[Next: Note Model|07 Note Model]]

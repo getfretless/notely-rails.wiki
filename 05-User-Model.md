@@ -28,3 +28,5 @@ Generate a `create_users` migration now. Include the following columns, all stri
 * `password_digest`
 
 Also include timestamp columns.
+
+### [[Next: User Model Validation|05b User Model Validation]]

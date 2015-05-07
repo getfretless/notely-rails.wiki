@@ -25,3 +25,5 @@ If everything is set up correctly, the last statement should return something li
 ```ruby
 => [#<Note id: 1, title: "Groceries", body_html: "<ul><li>Cookies</li><li>ice cream</li></ul>", body_text: "Cookies and ice cream", user_id: 1, created_at: "2014-11-09 20:06:58", updated_at: "2014-11-09 20:06:58">]
 ```
+
+### [[Next: Note/User Relationship|07b Note User Relationship]]
