@@ -7,7 +7,7 @@ Let's add RESTful routes for users, but limit them to the `create` action for th
 _config/routes.rb_
 ```ruby
 resources :users, only: :create
-get 'sign_up' => 'users#new', as: :sign_up
+get 'sign_up' => 'users#new'
 ```
 
 Add a link to this new route to the header in our layout:

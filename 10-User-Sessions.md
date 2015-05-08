@@ -11,8 +11,8 @@ There's no point in showing, listing, or updating sessions, so we'll leave them 
 _config/routes.rb_
 ```ruby
 resources :sessions, only: [:create]
-delete 'logout' => 'sessions#destroy', as: :logout
-get    'login' => 'sessions#new',      as: :login
+delete 'logout' => 'sessions#destroy'
+get    'login' => 'sessions#new'
 ```
 
 We'll require the `DELETE` HTTP verb for logouts, just as Devise does.
@@ -144,7 +144,7 @@ Now let's add a logout link to the `application` layout. It will need to use the
 ```erb
 <header>
   <div class="well">
-    ElevenNote
+    Notely
     <div class="user-links">
       <% if current_user.present? -%>
         Signed in as <%= current_user.display_name %>.

@@ -58,6 +58,25 @@ Make the two fields match, and it works.
 => true
 ```
 
+We can require password_confirmation with a custom validation:
+
+```ruby
+class User < ActiveRecord::Base
+  has_secure_password
+  validates :password, length: { minimum: 8 }
+  validate :require_password_confirmation
+
+  private
+
+  def require_password_confirmation
+    if password.present? && password != password_confirmation
+      errors.add :password_confirmation, 'is required when setting your password'
+    end
+  end
+end
+
+```
+
 Let's commit this:
 ```shell
 git commit -m "Add User model and use has_secure_password"

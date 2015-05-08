@@ -6,9 +6,9 @@ Now that we've got that working, we need to scope the notes to the currently log
 
 Just as we wrote an `authorize_user` method for authorization in the web app, we also need to write a `before_action` to check for a `current_user` when using the API. Since this is a JSON API, we can't expect to be able to save a session cookie, so we will use a `token`—a user-specific API key—in its place.
 
-Let's create a migration with `bin/rails g migration add_api_key_to_user`:
+Let's create a migration with `bin/rails g migration add_api_key_to_users`:
 ```ruby
-class AddAPIKeyToUser < ActiveRecord::Migration
+class AddAPIKeyToUsers < ActiveRecord::Migration
   def change
     add_column :users, :api_key, :string
   end

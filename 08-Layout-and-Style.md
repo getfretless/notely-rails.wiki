@@ -212,7 +212,7 @@ end
 
 _app/views/welcome/index.html.erb_
 ```ruby
-Welcome to Elevennote.
+Welcome to Notely.
 ```
 
 ### [[Next: User Sign Up|09 User Sign Up]]
