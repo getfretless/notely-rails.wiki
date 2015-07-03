@@ -27,7 +27,7 @@ Add the Ruby version to the `Gemfile` and check the Rails version.
 
 ```ruby
 ruby '2.2.2'
-gem 'rails', '4.2.1'
+gem 'rails', '4.2.3'
 ```
 
 And add a `.ruby-version` file to match.

@@ -3,12 +3,12 @@
 ```shell
 $ rvm install 2.2.2
 $ rvm use 2.2.2
-$ gem install rails --version '4.2.1'
+$ gem install rails --version '4.2.3'
 $ rails new notely -d postgresql
 $ cd notely
 $ git init
 $ git add .
-$ git commit -m "Init new rails project with 4.2.1"
+$ git commit -m "Init new rails project with 4.2.3"
 ```
 
 ## Create a GitHub repo

@@ -16,7 +16,7 @@ $ bundle install
 Next, run Bootsy's install generator.
 
 ```shell
-$ bundle exec rails g bootsy:install
+$ bin/rails g bootsy:install
 ```
 
 Among other things, this adds an initializer to your project. Edit the initializer to override Booty's default editor options. Uncomment the lines related to default editor options, and change them as follows:
