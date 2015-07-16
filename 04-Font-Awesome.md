@@ -7,7 +7,7 @@ Add a new gem to the `Gemfile` and run `bundle`:
 gem 'font-awesome-sass'
 ```
 
-Then add a new stylesheet called `fonts.css.scss`. In addition to Font Awesome, this will import a couple of Google Fonts.
+Then add a new stylesheet called `fonts.scss`. In addition to Font Awesome, this will import a couple of Google Fonts.
 ```css
 @import "font-awesome-sprockets";
 @import "font-awesome";

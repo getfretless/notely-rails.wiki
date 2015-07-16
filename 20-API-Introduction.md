@@ -94,4 +94,4 @@ It's great to be able to have different responses to the same controller action/
 
 As we go through our codebase to make future changes and enhancements, it becomes hard to keep ourselves from breaking or changing our API. Even if we manage (with help from automated tests) never to break that API, we can still end up with little islands of code we don't like that *must* be there just to avoid breaking the API.
 
-We're not going to follow the scaffolded example when writing the API for ElevenNote.
+We're not going to follow the scaffolded example when writing the API for Nevernote.

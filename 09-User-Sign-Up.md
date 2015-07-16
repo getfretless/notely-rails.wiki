@@ -16,7 +16,7 @@ _app/views/layouts/application.html.erb_
 ```ruby
 <header>
   <div class="well">
-    ElevenNote
+    Nevernote
     <%= link_to 'Sign Up', sign_up_path %>
   </div>
 </header>
@@ -26,7 +26,7 @@ In HAML:
 ```haml
 %header
   .well
-    ElevenNote
+    Nevernote
     \#{link_to 'Sign Up', sign_up_path}
 ```
 
@@ -81,7 +81,7 @@ Create the view for the sign up page:
 
 _app/views/users/new.html.erb_
 ```ruby
-<h3>Sign Up for ElevenNote</h3>
+<h3>Sign Up for Nevernote</h3>
 <%= form_for @user do |f| %>
   <p>
     <%= f.label :name %><br>
@@ -101,7 +101,7 @@ _app/views/users/new.html.erb_
 
 HAML:
 ```haml
-%h3 Sign Up for ElevenNote
+%h3 Sign Up for Nevernote
 = form_for @user do |f|
   %p
     = f.label :name
@@ -125,7 +125,7 @@ _app/views/layouts/landing.html.erb_
 <!DOCTYPE html>
 <html>
 <head>
-  <title>Elevennote</title>
+  <title>Nevernote</title>
   <%= stylesheet_link_tag    'application', media: 'all' %>
   <%= javascript_include_tag 'application' %>
   <%= csrf_meta_tags %>
@@ -137,7 +137,7 @@ _app/views/layouts/landing.html.erb_
     <div class="col-xs-12">
       <header>
         <div class="well">
-          ElevenNote
+          Nevernote
         </div>
       </header>
     </div>
@@ -164,7 +164,7 @@ HAML:
 !!!
 %html
   %head
-    %title Elevennote
+    %title Nevernote
     = stylesheet_link_tag    'application', media: 'all'
     = javascript_include_tag 'application'
     = csrf_meta_tags
@@ -174,7 +174,7 @@ HAML:
         .col-xs-12
           %header
             .well
-              ElevenNote
+              Nevernote
         .container
           .row
             .col-xs-12

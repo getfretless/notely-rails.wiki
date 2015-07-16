@@ -22,7 +22,7 @@ Edit `application.html.erb` as follows:
 <!DOCTYPE html>
 <html>
 <head>
-  <title>Elevennote</title>
+  <title>Nevernote</title>
   <%= stylesheet_link_tag    'application', media: 'all' %>
   <%= javascript_include_tag 'application' %>
   <%= csrf_meta_tags %>
@@ -33,7 +33,7 @@ Edit `application.html.erb` as follows:
   <div class="row">
     <div class="col-xs-12">
       <header>
-        <div class="well">ElevenNote</div>
+        <div class="well">Nevernote</div>
       </header>
     </div>
   </header>
@@ -69,7 +69,7 @@ The same thing in HAML:
 !!!
 %html
   %head
-    %title Elevennote
+    %title Nevernote
     = stylesheet_link_tag    'application', media: 'all'
     = javascript_include_tag 'application'
     = csrf_meta_tags
@@ -78,7 +78,7 @@ The same thing in HAML:
       .row
         .col-xs-12
           %header
-            .well ElevenNote
+            .well Nevernote
         .container
           .row
             .col-xs-4

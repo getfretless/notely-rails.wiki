@@ -64,13 +64,13 @@ We can require password_confirmation with a custom validation:
 class User < ActiveRecord::Base
   has_secure_password
   validates :password, length: { minimum: 8 }
-  validate :require_password_confirmation
+  validate :passwords_match
 
   private
 
-  def require_password_confirmation
+  def passwords_match
     if password.present? && password != password_confirmation
-      errors.add :password_confirmation, 'is required when setting your password'
+      errors.add :password_confirmation, 'must match the password'
     end
   end
 end
@@ -79,7 +79,7 @@ end
 
 Let's commit this:
 ```shell
-git commit -m "Add User model and use has_secure_password"
+git commit -m "Add User model with secure password."
 ```
 
 ### [[Next: Note Model|07 Note Model]]

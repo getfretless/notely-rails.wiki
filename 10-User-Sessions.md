@@ -192,7 +192,7 @@ Let's go back to our sign up page and add a link to the login page.
 
 _app/views/users/new.html.erb_
 ```erb
-<h3>Sign Up for ElevenNote</h3>
+<h3>Sign Up for Nevernote</h3>
 <%= form_for @user do |f| %>
   <p>
     <%= f.label :name %><br>
@@ -213,7 +213,7 @@ _app/views/users/new.html.erb_
 
 HAML:
 ```haml
-%h3 Sign Up for ElevenNote
+%h3 Sign Up for Nevernote
 = form_for @user do |f|
   %p
     = f.label :name
