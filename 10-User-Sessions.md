@@ -48,6 +48,21 @@ _app/views/sessions/new.html.erb_
 <% end %>
 ```
 
+HAML:
+```haml
+%h3 Sign In
+= form_for @user, url: sessions_path do |f|
+  %p
+    = f.label :username
+    %br/
+    = f.text_field :username
+  %p
+    = f.label :password
+    %br/
+    = f.password_field :password
+  = f.submit 'Sign In', class: 'btn btn-default'
+```
+
 You should now see a lovely form at _/login_. If you actually try to sign in, however, it will blow up upon trying to render `create`.
 
 To implement `sessions#create`, we need to check if the user exists and whether the password entered encrypts to match the `password_digest` value in our database. We won't make that comparison manually. `has_secure_password` adds an instance method to the `User` model called `authenticate` that handles it for us. Pretty cool, huh?
@@ -158,6 +173,21 @@ Now let's add a logout link to the `application` layout. It will need to use the
 </header>
 ```
 
+HAML:
+```haml
+%header
+  .well
+    Notely
+    .user-links
+      - if current_user.present?
+        Signed in as #{current_user.display_name}.
+        \#{link_to 'Logout', logout_path, method: :delete}
+      - else
+        = link_to 'Sign Up', sign_up_path
+        or
+        \#{link_to 'Login', login_path}
+```
+
 Let's go back to our sign up page and add a link to the login page.
 
 _app/views/users/new.html.erb_
@@ -181,6 +211,27 @@ _app/views/users/new.html.erb_
 <% end %>
 ```
 
+HAML:
+```haml
+%h3 Sign Up for ElevenNote
+= form_for @user do |f|
+  %p
+    = f.label :name
+    %br/
+    = f.text_field :name
+  %p
+    = f.label :username
+    %br/
+    = f.text_field :username
+  %p
+    = f.label :password
+    %br/
+    = f.password_field :password
+  = f.submit 'Sign Up', class: 'btn btn-default'
+  %span.login
+    Already have an account? #{link_to 'Sign in', login_path}.
+```
+
 Let's make a link in the other direction too. Edit the login page (`sessions/new`).
 
 _app/views/sessions/new.html.erb_
@@ -198,6 +249,23 @@ _app/views/sessions/new.html.erb_
   <%= f.submit 'Sign In', class: 'btn btn-default' %>
   <span class="login">Don't have an account? <%= link_to 'Sign up!', sign_up_path %>.</span>
 <% end %>
+```
+
+HAML:
+```haml
+%h3 Sign In
+= form_for @user, url: sessions_path do |f|
+  %p
+    = f.label :username
+    %br/
+    = f.text_field :username
+  %p
+    = f.label :password
+    %br/
+    = f.password_field :password
+  = f.submit 'Sign In', class: 'btn btn-default'
+  %span.login
+    Don't have an account? #{link_to 'Sign up!', sign_up_path}.
 ```
 
 # Restricting access to logged in users

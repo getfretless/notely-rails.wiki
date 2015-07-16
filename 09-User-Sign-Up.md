@@ -22,6 +22,14 @@ _app/views/layouts/application.html.erb_
 </header>
 ```
 
+In HAML:
+```haml
+%header
+  .well
+    ElevenNote
+    \#{link_to 'Sign Up', sign_up_path}
+```
+
 Before we can view the page, we'll need a controller and a view.  Let's pause for a moment before jumping into our controller.
 
 ## Locales
@@ -91,6 +99,25 @@ _app/views/users/new.html.erb_
 <% end %>
 ```
 
+HAML:
+```haml
+%h3 Sign Up for ElevenNote
+= form_for @user do |f|
+  %p
+    = f.label :name
+    %br/
+    = f.text_field :name
+  %p
+    = f.label :username
+    %br/
+    = f.text_field :username
+  %p
+    = f.label :password
+    %br/
+    = f.password_field :password
+  = f.submit 'Sign Up', class: 'btn btn-default'
+```
+
 We don't need the sidebar on the sign up page. In fact, let's use an entirely different layout.
 
 _app/views/layouts/landing.html.erb_
@@ -130,6 +157,31 @@ _app/views/layouts/landing.html.erb_
 
 </body>
 </html>
+```
+
+HAML:
+```haml
+!!!
+%html
+  %head
+    %title Elevennote
+    = stylesheet_link_tag    'application', media: 'all'
+    = javascript_include_tag 'application'
+    = csrf_meta_tags
+  %body#welcome
+    .container.wrap
+      .row
+        .col-xs-12
+          %header
+            .well
+              ElevenNote
+        .container
+          .row
+            .col-xs-12
+              %main
+                / BEGIN main content
+                = flash_messages
+                = yield
 ```
 
 To use this layout for user-related actions, add `layout 'landing'` to `UsersController`.

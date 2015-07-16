@@ -63,6 +63,36 @@ Edit `application.html.erb` as follows:
 </html>
 ```
 
+The same thing in HAML:
+
+```haml
+!!!
+%html
+  %head
+    %title Elevennote
+    = stylesheet_link_tag    'application', media: 'all'
+    = javascript_include_tag 'application'
+    = csrf_meta_tags
+  %body
+    .container.wrap
+      .row
+        .col-xs-12
+          %header
+            .well ElevenNote
+        .container
+          .row
+            .col-xs-4
+              %nav#sidebar
+                .well
+                  SIDEBAR
+            .col-xs-8
+              %main
+                .well
+                  / BEGIN main content
+                  = flash_messages
+                  = yield
+```
+
 Create a new stylesheet named `style.css.scss`:
 
 ```scss
