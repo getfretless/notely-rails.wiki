@@ -16,9 +16,13 @@ class User < ActiveRecord::Base
 end
 ```
 
+For the migration, let's specify the reference column at the time of generation.
+
 ```shell
-bin/rails g migration create_notes
+bin/rails g migration create_notes user:references
 ```
+
+That will automatically add an index and a foreign key constraint to the `user_id` column.
 
 ```ruby
 class CreateNotes < ActiveRecord::Migration
@@ -27,7 +31,7 @@ class CreateNotes < ActiveRecord::Migration
       t.string :title
       t.text :body_html
       t.text :body_text
-      t.references :user, index: true
+      t.references :user, index: true, foreign_key: true
       t.timestamps
     end
   end
@@ -42,7 +46,7 @@ Commit.
 
 ```shell
 $ git add .
-$ git commit -m "Add Note model"
+$ git commit -m "Create Note model"
 ```
 
 ### [[Next: Layout and Style|08 Layout and Style]]

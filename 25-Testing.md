@@ -86,90 +86,13 @@ class SessionsIntegrationTest < ActionDispatch::IntegrationTest
 end
 ```
 
-if you run `bin/rake test`, or even just `bin/rake`, will run the test suite, and let us know if it worked out or not.
+Running `bin/rake test`, or even just `bin/rake`, will run the test suite and let us know how that worked out.
 
 ```shell
 $ bin/rake
 ```
 
-Here's a bunch of integration tests we've written to exercise this app. Let's take a look at them:
-_test/integration/welcome_integration_test.rb_
-```ruby
-require 'test_helper'
-
-class WelcomeIntegrationTest < ActionDispatch::IntegrationTest
-
-  test 'The home page has the name of the app' do
-    visit '/'
-    assert page.has_content? 'Nevernote'
-  end
-
-end
-```
-
-_test/integration/sessions_integration_test.rb_
-```ruby
-require 'test_helper'
-
-class SessionsIntegrationTest < ActionDispatch::IntegrationTest
-
-  test 'Allows a guest to sign up' do
-    visit '/'
-    click_link 'Sign up!'
-    fill_in 'user_name', with: 'David Jones' # using ID attribute of form element
-    fill_in 'user[username]', with: 'unixmonkey' # using NAME attribute of form element
-    fill_in 'user[password]', with: 'password'
-    click_button 'Sign Up'
-    assert page.has_content? 'Thanks for signing up!'
-  end
-
-  test 'Allows an existing user to log in' do
-    login users(:dave)
-    assert page.has_content? 'Welcome!'
-  end
-
-end
-```
-
-_test/integration/notes_integration_test.rb_
-```ruby
-require 'test_helper'
-
-class NotesIntegrationTest < ActionDispatch::IntegrationTest
-
-  test 'Creating a note saves it' do
-    login users(:dave)
-    click_button 'New Note'
-    fill_in 'note[title]', with: 'Awesome note'
-    fill_in_richtext page, 'Lorem ipsum'
-    click_button 'Create Note'
-    assert page.has_content? 'Your note has been created'
-    assert page.has_content? 'Lorem ipsum'
-  end
-
-  test 'Updating a note changes it' do
-    login users(:dave)
-    choose_note notes(:groceries)
-    fill_in 'note[title]', with: 'Food'
-    fill_in_richtext page, '<ul><li>Baloney</li></ul>'
-    click_button 'Update Note'
-  end
-
-  test 'Deleting a note removes it' do
-    login users(:dave)
-    choose_note notes(:todo)
-    within('form.edit_note') do
-      page.accept_confirm do
-        find('i.fa-trash-o').click
-      end
-    end
-    assert page.has_content? 'note has been deleted'
-  end
-
-end
-```
-
-Also, we've extracted some test code that needs running in more than one test file, and placed it inside `SessionsIntegrationTest` in the `test_helper.rb` file (this is the full file for those of you cut and pasting):
+We've extracted some test code that needs running in more than one test file, and placed it inside `SessionsIntegrationTest` in the `test_helper.rb` file. Here's the full file:
 _test/test_helper.rb_
 ```ruby
 ENV['RAILS_ENV'] ||= 'test'
@@ -220,6 +143,84 @@ class ActionDispatch::IntegrationTest
       list_item = list_items.detect { |li| li['data-url'].to_s.include?("/notes/#{note.id}") }
       list_item.click
     end
+  end
+
+end
+```
+
+Here's a bunch of integration tests we've written to exercise this app. Let's take a look at them:
+_test/integration/welcome_integration_test.rb_
+```ruby
+require 'test_helper'
+
+class WelcomeIntegrationTest < ActionDispatch::IntegrationTest
+
+  test 'The home page has the name of the app' do
+    visit '/'
+    assert page.has_content? 'Nevernote'
+  end
+
+end
+```
+
+_test/integration/sessions_integration_test.rb_
+```ruby
+require 'test_helper'
+
+class SessionsIntegrationTest < ActionDispatch::IntegrationTest
+
+  test 'Allows a guest to sign up' do
+    visit '/'
+    click_link 'Sign up!'
+    fill_in 'user_name', with: 'David Jones' # using ID attribute of form element
+    fill_in 'user[username]', with: 'unixmonkey' # using NAME attribute of form element
+    fill_in 'user[password]', with: 'password'
+    click_button 'Sign Up'
+    assert page.has_content? 'Thanks for signing up!'
+  end
+
+  test 'Allows an existing user to log in' do
+    login users(:dave)
+    assert page.has_content? 'Welcome!'
+  end
+
+end
+```
+
+_test/integration/notes_integration_test.rb_
+```ruby
+require 'test_helper'
+
+class NotesIntegrationTest < ActionDispatch::IntegrationTest
+
+  test 'Creating a note saves it' do
+    login users(:dave)
+    find('a.new-note').click
+    fill_in 'note[title]', with: 'Awesome note'
+    fill_in_richtext page, 'Lorem ipsum'
+    click_button 'Create Note'
+    assert page.has_content? 'Your note has been created'
+    assert page.has_content? 'Lorem ipsum'
+  end
+
+  test 'Updating a note changes it' do
+    login users(:dave)
+    choose_note notes(:groceries)
+    fill_in 'note[title]', with: 'Food'
+    fill_in_richtext page, '<ul><li>Baloney</li></ul>'
+    click_button 'Update Note'
+    assert page.has_content? 'Saved!'
+  end
+
+  test 'Deleting a note removes it' do
+    login users(:dave)
+    choose_note notes(:todo)
+    within('form.edit_note') do
+      page.accept_confirm do
+        find('i.fa-trash-o').click
+      end
+    end
+    assert page.has_content? 'note has been deleted'
   end
 
 end

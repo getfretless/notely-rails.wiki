@@ -1,6 +1,6 @@
 # Listing Notes
 
-Rather than having a `pages#index` action, we'll show a list of notes in the sidebar on every page when we're logged in.
+Rather than having a `notes#index` action, we'll show a list of notes in the sidebar on every page when we're logged in.
 
 Let's add a `before_action` to `NotesController` to grab all notes and assign the collection to an instance variable.
 
@@ -20,9 +20,9 @@ We'll use this instance variable in a partial.
 
 _app/views/notes/_list.html.erb_
 ```erb
-<% if @notes.present? %>
+<% if notes.present? %>
   <ul id="notes">
-    <% @notes.each do |note| %>
+    <% notes.each do |note| %>
       <li>
         <%= content_tag :div, note.title, class: 'note-title' %>
         <%= content_tag :div, note.body_html.to_s.html_safe, class: 'note-body' %>
@@ -32,13 +32,28 @@ _app/views/notes/_list.html.erb_
 <% end %>
 ```
 
+```haml
+- if notes.present?
+  %ul#notes
+    - notes.each do |note|
+      %li
+        = content_tag :div, note.title, class: 'note-title'
+        = content_tag :div, note.body_html.to_s.html_safe, class: 'note-body'
+```
+
 Let's render this partial in the sidebar in the `application` layout, which only logged in users will ever see. We'll get rid of the `<div class="well">` element while we're at it.
 
 _app/views/layouts/application.html.erb_
 ```erb
 <nav id="sidebar">
-  <%= render 'notes/list' %>
+  <%= render 'notes/list', notes: @notes %>
 </nav>
+```
+
+HAML:
+```haml
+nav#sidebar
+  = render 'notes/list', notes: @notes
 ```
 
 For the moment, this list isn't clickable. We'll fix that shortly. Meanwhile, let's make a work-in-progress commit.

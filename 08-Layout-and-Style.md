@@ -1,18 +1,33 @@
 # Layout, Style, and Flash Helper
 
-Let's add a helper to print flash messages:
+Let's add helpers to print flash messages:
 
 _app/helpers/application_helper.rb_
 ```ruby
-def flash_messages
-  flash.map do |key, message|
-    alert_type = case key
-      when 'notice' then 'alert-success'
-      when 'alert'  then 'alert-error'
-      else nil
+module ApplicationHelper
+  def flash_messages(flash)
+    flash.map do |name, msg|
+      content_tag :div, class: "alert #{name}" do
+        flash_message_output msg
+      end
+    end.join.html_safe
+  end
+
+  def flash_message_output(content)
+    if content.is_a? Array
+      flash_list content
+    else
+      content
     end
-    content_tag :p, message, id: 'flash', class: ['alert', alert_type].join(' ')
-  end.join.html_safe
+  end
+
+  def flash_list(messages)
+    content_tag :ul do
+      messages.map do |message|
+        content_tag(:li, message)
+      end.join.html_safe
+    end
+  end
 end
 ```
 
@@ -50,7 +65,7 @@ Edit `application.html.erb` as follows:
         <main>
           <div class="well">
             <!-- BEGIN main content -->
-            <%= flash_messages %>
+            <%= flash_messages(flash) %>
             <%= yield %>
           </div>
         </main>
@@ -69,7 +84,7 @@ The same thing in HAML:
 !!!
 %html
   %head
-    %title Nevernote
+    %title Elevennote
     = stylesheet_link_tag    'application', media: 'all'
     = javascript_include_tag 'application'
     = csrf_meta_tags
@@ -78,7 +93,9 @@ The same thing in HAML:
       .row
         .col-xs-12
           %header
-            .well Nevernote
+            .well
+              ElevenNote
+              = link_to 'Sign Up', sign_up_path
         .container
           .row
             .col-xs-4
@@ -88,8 +105,7 @@ The same thing in HAML:
             .col-xs-8
               %main
                 .well
-                  / BEGIN main content
-                  = flash_messages
+                  = flash_messages(flash)
                   = yield
 ```
 

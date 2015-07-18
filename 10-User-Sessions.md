@@ -142,7 +142,8 @@ We'll also want to add a flash message to `en.yml`.
 
 ```yaml
 destroy:
-  success: "You are now logged out."
+  success: "Come back soon!"
+  failure: "We couldn't log you out. Maybe you weren't logged in!"
 ```
 
 When a user is signed in, let's show their name if `name` is set. Otherwise, we'll show their username. We'll add a `display_name` method to `User` to achieve that.
@@ -181,11 +182,11 @@ HAML:
     .user-links
       - if current_user.present?
         Signed in as #{current_user.display_name}.
-        \#{link_to 'Logout', logout_path, method: :delete}
+        = link_to 'Logout', logout_path, method: :delete
       - else
         = link_to 'Sign Up', sign_up_path
         or
-        \#{link_to 'Login', login_path}
+        = link_to 'Login', login_path
 ```
 
 Let's go back to our sign up page and add a link to the login page.
@@ -232,6 +233,8 @@ HAML:
     Already have an account? #{link_to 'Sign in', login_path}.
 ```
 
+Notice that last line of HAML. We can use ruby string interpolation inline with plain text in HAML.
+
 Let's make a link in the other direction too. Edit the login page (`sessions/new`).
 
 _app/views/sessions/new.html.erb_
@@ -274,9 +277,11 @@ Now that we have `current_user`, let's make an application-wide method to redire
 
 _app/controllers/application_controller.rb_
 ```ruby
-def authorize_user
-  redirect_to login_path, alert: 'Please sign in to view that page.' if current_user.nil?
-end
+  def authorize_user
+    if current_user.nil?
+      redirect_to login_path, :'alert-danger' => t('session.flash.unauthenticated')
+    end
+  end
 ```
 
 Later we'll use this as a `before_action` in our other controllers in order to restrict access.

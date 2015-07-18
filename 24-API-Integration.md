@@ -35,7 +35,7 @@ $ bundle
 
 Next we'll create a class to consume the API.
 
-_app/models/eleven_note.rb_
+_app/models/nevernote.rb_
 ```ruby
 class Nevernote
   include HTTParty

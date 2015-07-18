@@ -2,7 +2,6 @@
 
 Add a `before_action` to require users to be logged in before working with notes.
 
-
 _app/controllers/notes_controller.rb_
 ```ruby
 class NotesController < ApplicationController

@@ -26,14 +26,19 @@ Create the views for `new` and `edit`, each rendering a form partial.
 
 _app/views/notes/new.html.erb_ and _app/views/notes/edit.html.erb_
 ```erb
-<%= render 'form' %>
+<%= render 'form', note: @note %>
+```
+
+HAML:
+```haml
+= render 'form', note: @note
 ```
 
 The form partial needs to include a text field for `title` and a textarea for `body_html`.
 
 _app/views/notes/_form.html.erb_
 ```erb
-<%= form_for @note do |f| %>
+<%= form_for note do |f| %>
   <p>
     <%= f.text_field :title %>
   </p>
@@ -46,30 +51,49 @@ _app/views/notes/_form.html.erb_
 <% end %>
 ```
 
+HAML:
+```html
+= form_for note do |f|
+  %p
+    = f.text_field :title
+  %p
+    = f.text_area :body_html
+  .form-actions
+    = f.submit class: 'btn btn-default'
+```
+
 Add `create` and `update` actions to the controller, once again using locale-based flash messages.
 
 _app/controller/notes_controller.rb_
 ```ruby
-def create
-  @note = Note.new note_params
-  if @note.save
-    flash.now[:notice] = t('note.flash.create.success')
-    render :edit
-  else
-    flash.now[:alert] = t('note.flash.create.failure')
-    render :new
+  def create
+    @note = Note.new note_params
+    if @note.save
+      flash.now[:'alert-success'] = t('note.flash.create.success')
+      render :edit
+    else
+      flash.now[:'alert-danger'] = t('note.flash.create.failure')
+      render :new
+    end
   end
-end
 
-def update
-  @note = Note.find params[:id]
-  if @note.update note_params
-    flash.now[:notice] = t('note.flash.update.success')
-  else
-    flash.now[:alert] = t('note.flash.update.failure')
+  def update
+    @note = Note.find params[:id]
+    if @note.update note_params
+      flash.now[:'alert-success'] = t('note.flash.update.success')
+    else
+      flash.now[:'alert-danger'] = t('note.flash.update.failure')
+    end
+    render :edit
   end
-  render :edit
-end
+```
+
+Don't forget to sanitize params.
+
+```ruby
+  def note_params
+    params.require(:note).permit(:title, :body_html)
+  end
 ```
 
 _config/locales/en.yml_

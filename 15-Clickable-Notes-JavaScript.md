@@ -18,16 +18,26 @@ JavaScript is unaware of Rails routing. Rather than hardcoding the `page_path` w
 
 _app/views/notes/_list.html.erb_
 ```erb
-<% if @notes.present? %>
+<% if notes.present? %>
   <ul id="notes">
-    <% @notes.each do |note| %>
-      <li data-url="<%= note_url(note) %>">
+    <% notes.each do |note| %>
+      <li data-url="<%= note_path(note) %>">
         <%= content_tag :div, note.title, class: 'note-title' %>
         <%= content_tag :div, note.body_html.to_s.html_safe, class: 'note-body' %>
       </li>
     <% end %>
   </ul>
 <% end %>
+```
+
+HAML:
+```haml
+- if notes.present?
+  %ul#notes
+    - notes.each do |note|
+      %li{"data-url" => note_path(note)}
+        = content_tag :div, note.title, class: 'note-title'
+        = content_tag :div, note.body_html.to_s.html_safe, class: 'note-body'
 ```
 
 That way we can grab the value of the data attribute within our closure. OK, we have what we need to write our JavaScript.

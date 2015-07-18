@@ -19,11 +19,24 @@ end
 _app/views/api/v1/notes/show.json.jbuilder_
 ```ruby
 json.extract! @note, :id, :title, :body_text, :body_html, :created_at, :updated_at
-json.user @note.user.name
+json.user @note.username
+```
+
+OR
+
+_app/views/api/v1/notes/show.json.jbuilder_
+```ruby
+json.note do
+  json.id         @note.id
+  json.title      @note.title
+  json.body_html  @note.body_html
+  json.created_at @note.created_at
+  json.updated_at @note.updated_at
+  json.user       @note.user.username
+end
 ```
 
 ## Default format
-
 
 We can save ourselves from typing `respond_to :json` in every single action (since this is a JSON API...) by setting the default to 'json' like this:
 ```ruby

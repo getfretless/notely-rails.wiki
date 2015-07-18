@@ -1,6 +1,6 @@
 # Sign Up Page
 
-To let users log in, we'll first need some kind of "Sign up" form, so let's add a route and controller for new user registration registrations.
+To let users log in, we'll first need some kind of "Sign up" form, so let's add a route and controller for new user registrations.
 
 Let's add RESTful routes for users, but limit them to the `create` action for the time being. We'll use a separate, named route for `users#new`.
 
@@ -27,7 +27,7 @@ In HAML:
 %header
   .well
     Nevernote
-    \#{link_to 'Sign Up', sign_up_path}
+    = link_to 'Sign Up', sign_up_path
 ```
 
 Before we can view the page, we'll need a controller and a view.  Let's pause for a moment before jumping into our controller.
@@ -147,7 +147,7 @@ _app/views/layouts/landing.html.erb_
       <div class="col-xs-12">
         <main>
           <!-- BEGIN main content -->
-          <%= flash_messages %>
+          <%= flash_messages(flash) %>
           <%= yield %>
         </main>
       </div>
@@ -179,8 +179,7 @@ HAML:
           .row
             .col-xs-12
               %main
-                / BEGIN main content
-                = flash_messages
+                = flash_messages(flash)
                 = yield
 ```
 
